@@ -1,39 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru"><head><base target="_top"><meta charset="utf-8">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Моя ссылка и QR-код</title>
+<link rel="stylesheet" href="assets/css/style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-:root{--bg:#f3f5f7;--card:#fff;--ink:#1c2430;--mute:#6b7685;--line:#dde2e8;--acc:#1f5eff;--bad:#c62828;--ok:#1b7f3b}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
-main.wide{max-width:1100px}
-h1{font-size:26px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 12px}
-p.sub{color:var(--mute);margin:0 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
-input,select,button{font:inherit}
-input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-button{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer;font-weight:600}
-button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-button.red{background:var(--bad)}button.sm{padding:6px 10px;font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.msg{margin-top:12px;font-size:14px;min-height:20px}.err{color:var(--bad)}.ok{color:var(--ok)}
-.hide{display:none}
-.linkbox{word-break:break-all;font-size:18px;font-weight:600;color:var(--acc)}
-#qr{display:flex;justify-content:center;padding:14px 0}#qr img,#qr canvas{max-width:100%}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top a{color:var(--mute);font-size:14px;cursor:pointer;text-decoration:underline}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools>*{width:auto;flex:1 1 160px}
-.tblwrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px}
-td,th{border-bottom:1px solid var(--line);padding:5px;text-align:left;vertical-align:middle}
-td input{padding:6px 8px;font-size:14px}
-.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.add label{margin:0 0 3px}
-</style></head><body>
+</head>
+<body>
 <main id="main">
 
 <!-- ===== УЧЕНИК ===== -->
@@ -41,8 +15,9 @@ td input{padding:6px 8px;font-size:14px}
   <div class="top"><h1>Моя ссылка</h1><a id="toAdmin">Для преподавателя</a></div>
 
   <div id="loginView" class="card">
-    <p class="sub">Выбери свою группу и имя. Первый пароль — <b>12345</b>.</p>
-    <label for="grp">Группа</label><select id="grp"><option>Загрузка…</option></select>
+    <p class="sub">Выбери локацию, группу и своё имя. Первый пароль — <b>12345</b>.</p>
+    <label for="loc">Локация</label><select id="loc"><option>Загрузка…</option></select>
+    <label for="grp">Группа</label><select id="grp" disabled></select>
     <label for="who">Фамилия и имя</label><select id="who" disabled></select>
     <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password">
     <div class="row"><button id="goBtn">Показать мою ссылку</button></div>
@@ -51,7 +26,7 @@ td input{padding:6px 8px;font-size:14px}
 
   <div id="resultView" class="hide">
     <div class="card">
-      <h2 id="hello"></h2><p id="loc" class="sub" style="margin:-6px 0 10px"></p>
+      <h2 id="hello"></h2><p id="locInfo" class="sub tight"></p>
       <div class="linkbox"><a id="myLink" target="_blank" rel="noopener"></a></div>
       <div id="qr"></div>
       <div class="row">
@@ -84,134 +59,37 @@ td input{padding:6px 8px;font-size:14px}
     <div class="card">
       <h2>Добавить ученика</h2>
       <div class="add">
-        <div><label>ФИО</label><input id="n_name"></div>
-        <div><label>Группа</label><input id="n_group" placeholder="Л7-1"></div>
-        <div><label>Локация</label><input id="n_loc" placeholder="Лазарева"></div>
-        <div><label>Длинная ссылка</label><input id="n_link" placeholder="https://…"></div>
-        <div><label>Пароль</label><input id="n_pass" value="12345"></div>
+        <div><label for="n_name">ФИО</label><input id="n_name"></div>
+        <div><label for="n_loc">Локация</label><select id="n_loc"></select>
+             <input id="n_loc_new" class="hide gap" placeholder="Название новой локации"></div>
+        <div><label for="n_group">Группа</label><select id="n_group"></select>
+             <input id="n_group_new" class="hide gap" placeholder="Например, Л7-1"></div>
+        <div><label for="n_link">Длинная ссылка</label><input id="n_link" placeholder="https://…"></div>
+        <div><label for="n_pass">Пароль</label><input id="n_pass" value="12345"></div>
       </div>
-      <div class="row"><button id="addBtn">Добавить</button><span id="addMsg" class="msg"></span></div>
+      <div class="row"><button id="addBtn">Добавить</button><span id="addMsg" class="msg inline"></span></div>
     </div>
     <div class="card">
       <h2>Все ученики <span id="cnt" class="sub"></span></h2>
       <div class="tools">
         <input id="q" placeholder="Поиск по имени, группе или ссылке">
+        <select id="lf"><option value="">Все локации</option></select>
         <select id="gf"><option value="">Все группы</option></select>
       </div>
       <div id="tMsg" class="msg"></div>
-      <div class="tblwrap"><table><thead><tr>
-        <th>ФИО</th><th>Группа</th><th>Локация</th><th>Длинная ссылка</th><th>Короткая ссылка</th><th>Пароль</th><th></th>
-      </tr></thead><tbody id="tb"></tbody></table></div>
+      <table>
+        <colgroup><col style="width:20%"><col style="width:7%"><col style="width:10%"><col style="width:22%"><col style="width:14%"><col style="width:9%"><col style="width:18%"></colgroup>
+        <thead><tr id="th">
+          <th data-k="name">ФИО</th><th data-k="group">Группа</th><th data-k="loc">Локация</th><th data-k="long">Длинная ссылка</th><th data-k="short">Короткая</th><th data-k="pass">Пароль</th><th class="nosort"></th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
     </div>
   </div>
 </section>
 </main>
 
-<script>
-const $ = id => document.getElementById(id);
-const run = (fn, ...a) => new Promise((ok, no) =>
-  google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error(e.message.replace(/^Error:\s*/, '')))) [fn](...a));
-const say = (el, t, cls) => { el.textContent = t; el.className = 'msg ' + (cls || ''); };
-
-/* ---------- ученик ---------- */
-let roster = [], me = null;
-run('getRoster').then(r => {
-  roster = r;
-  const gs = [...new Set(r.map(x => x.group))].sort();
-  $('grp').innerHTML = '<option value="">— выбери группу —</option>' + gs.map(g => `<option>${g}</option>`).join('');
-}).catch(e => say($('loginMsg'), e.message, 'err'));
-
-$('grp').onchange = () => {
-  const list = roster.filter(x => x.group === $('grp').value).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-  $('who').disabled = !list.length;
-  $('who').innerHTML = list.map(x => `<option value="${x.id}">${x.name.replace(/</g, '&lt;')}</option>`).join('');
-};
-
-async function doLogin() {
-  const id = $('who').value; if (!id) return say($('loginMsg'), 'Выбери группу и имя', 'err');
-  say($('loginMsg'), 'Проверяю…');
-  try {
-    const r = await run('login', id, $('pw').value);
-    me = { id, pass: $('pw').value, ...r };
-    showResult();
-  } catch (e) { say($('loginMsg'), e.message, 'err'); }
-}
-$('goBtn').onclick = doLogin;
-$('pw').onkeydown = e => { if (e.key === 'Enter') doLogin(); };
-
-function showResult() {
-  $('loginView').classList.add('hide'); $('resultView').classList.remove('hide');
-  $('hello').textContent = `${me.name} · ${me.group}`; $('loc').textContent = me.loc ? 'Локация: ' + me.loc : '';
-  const a = $('myLink'); a.href = me.link; a.textContent = me.link.replace(/^https?:\/\//, '');
-  $('qr').innerHTML = '';
-  if (me.link) new QRCode($('qr'), { text: me.link, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
-  else $('qr').textContent = 'Для тебя пока нет ссылки — обратись к преподавателю.';
-  $('defWarn').classList.toggle('hide', me.pass !== '12345');
-}
-$('copyBtn').onclick = () => navigator.clipboard.writeText(me.link)
-  .then(() => say($('copyMsg'), 'Ссылка скопирована', 'ok')).catch(() => say($('copyMsg'), 'Выдели ссылку и скопируй вручную', 'err'));
-$('dlBtn').onclick = () => {
-  const c = $('qr').querySelector('canvas'); if (!c) return;
-  const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'qr-' + me.name + '.png'; a.click();
-};
-$('outBtn').onclick = () => { me = null; $('pw').value = ''; $('resultView').classList.add('hide'); $('loginView').classList.remove('hide'); say($('loginMsg'), ''); };
-$('chBtn').onclick = async () => {
-  if ($('np1').value !== $('np2').value) return say($('chMsg'), 'Пароли не совпадают', 'err');
-  try {
-    await run('changePassword', me.id, me.pass, $('np1').value);
-    me.pass = $('np1').value; $('np1').value = $('np2').value = '';
-    $('defWarn').classList.add('hide'); say($('chMsg'), 'Пароль изменён. Запомни его!', 'ok');
-  } catch (e) { say($('chMsg'), e.message, 'err'); }
-};
-
-/* ---------- переключение ---------- */
-$('toAdmin').onclick = () => { $('student').classList.add('hide'); $('admin').classList.remove('hide'); };
-$('toStudent').onclick = () => { $('admin').classList.add('hide'); $('student').classList.remove('hide'); };
-
-/* ---------- преподаватель ---------- */
-let AP = '', all = [];
-$('aGo').onclick = async () => {
-  say($('aMsg'), 'Проверяю…');
-  try { all = await run('adminList', $('apw').value); AP = $('apw').value;
-    $('aLogin').classList.add('hide'); $('aPanel').classList.remove('hide'); $('main').classList.add('wide'); draw(); }
-  catch (e) { say($('aMsg'), e.message, 'err'); }
-};
-$('apw').onkeydown = e => { if (e.key === 'Enter') $('aGo').click(); };
-$('q').oninput = $('gf').onchange = () => draw();
-
-function inp(v, w) { const i = document.createElement('input'); i.value = v; if (w) i.style.minWidth = w; return i; }
-function draw() {
-  const gf = $('gf'), cur = gf.value;
-  gf.innerHTML = '<option value="">Все группы</option>' + [...new Set(all.map(x => x.group))].sort().map(g => `<option>${g}</option>`).join('');
-  gf.value = cur;
-  const q = $('q').value.toLowerCase();
-  const list = all.filter(x => (!gf.value || x.group === gf.value) &&
-    (!q || (x.name + ' ' + x.group + ' ' + x.loc + ' ' + x.long + ' ' + x.short).toLowerCase().includes(q)));
-  $('cnt').textContent = `(${list.length} из ${all.length})`;
-  const tb = $('tb'); tb.innerHTML = '';
-  list.forEach(x => {
-    const tr = document.createElement('tr');
-    const f = { name: inp(x.name, '180px'), group: inp(x.group, '70px'), loc: inp(x.loc, '100px'), long: inp(x.long, '220px'), pass: inp(x.pass, '90px') };
-    ['name','group','loc','long'].forEach(k => { const td = document.createElement('td'); td.appendChild(f[k]); tr.appendChild(td); });
-    const ts = document.createElement('td'); const a = document.createElement('a'); a.textContent = x.short ? x.short.replace(/^https?:\/\//, '') : '— сократится при сохранении'; if (x.short) { a.href = x.short; a.target = '_blank'; a.rel = 'noopener'; } ts.appendChild(a); tr.appendChild(ts);
-    const tp = document.createElement('td'); tp.appendChild(f.pass); tr.appendChild(tp);
-    const td = document.createElement('td'); td.style.whiteSpace = 'nowrap';
-    const s = document.createElement('button'); s.className = 'sm'; s.textContent = 'Сохранить';
-    const r = document.createElement('button'); r.className = 'sm ghost'; r.textContent = 'Сброс 12345'; r.style.marginLeft = '4px';
-    const d = document.createElement('button'); d.className = 'sm red'; d.textContent = 'Удалить'; d.style.marginLeft = '4px';
-    s.onclick = async () => { try {
-      all = await run('adminSave', AP, { id: x.id, name: f.name.value, group: f.group.value, loc: f.loc.value, long: f.long.value, pass: f.pass.value });
-      const nx = all.find(z => z.id === x.id); say($('tMsg'), nx && nx.long && !nx.short ? 'Сохранено, но короткую ссылку получить не удалось — попробуйте ещё раз' : `Сохранено: ${f.name.value}`, nx && nx.long && !nx.short ? 'err' : 'ok'); draw(); } catch (e) { say($('tMsg'), e.message, 'err'); } };
-    r.onclick = () => { f.pass.value = '12345'; s.click(); };
-    d.onclick = async () => { if (!confirm(`Удалить ${x.name}?`)) return; try {
-      all = await run('adminDelete', AP, x.id); say($('tMsg'), 'Удалено', 'ok'); draw(); } catch (e) { say($('tMsg'), e.message, 'err'); } };
-    td.append(s, r, d); tr.appendChild(td); tb.appendChild(tr);
-  });
-}
-$('addBtn').onclick = async () => {
-  try {
-    all = await run('adminSave', AP, { name: $('n_name').value, group: $('n_group').value, loc: $('n_loc').value, long: $('n_link').value, pass: $('n_pass').value || '12345' });
-    say($('addMsg'), 'Ученик добавлен, короткая ссылка и QR созданы', 'ok'); ['n_name', 'n_group', 'n_loc', 'n_link'].forEach(i => $(i).value = ''); draw();
-  } catch (e) { say($('addMsg'), e.message, 'err'); }
-};
-</script></body></html>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
